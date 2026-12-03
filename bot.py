@@ -49,13 +49,15 @@ class QuoteBot(discord.Client):
 
 client = QuoteBot()
 
-@client.tree.command(name="quote", description="Muestra una cita aleatoria de una visual novel")
+@client.tree.command(name="quote", description="Shows a random visual novel quote")
+@discord.app_commands.allowed_installs(guilds=True, users=True)
+@discord.app_commands.allowed_contexts(guilds=True, dms=True, private_channels=True)
 async def quote_command(interaction: discord.Interaction):
     await interaction.response.defer()
 
     result = fetch_quote()
     if not result:
-        await interaction.followup.send("❌ No se pudo obtener una cita.")
+        await interaction.followup.send("❌ Could not fetch a quote.")
         return
 
     quote_text = result.get("quote", "")
